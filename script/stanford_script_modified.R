@@ -69,8 +69,10 @@ sequence_qc <- sequence_summary %>%
   rename(subtype = subtype_percent,)
   
 #join data sets
+#combining the resistance and qc summaries
 combined_data <- left_join(full_seqs, sequence_qc,
-by = "sequence_name")
+by = "sequence_name") 
+
 
 # Export resistance and QC scores
 export(combined_data, "data/combined_data.csv")
